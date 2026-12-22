@@ -17,7 +17,6 @@ export default async (req:Request) => {
       || !/^\S+@[^\s@,]+\.[^\s@,]+$/.test(s("email")) || !/^\+[\d\s-]{8,18}$/.test(s("phone"))
       || !/^\d{5}$/.test(s("postal")))
     return reply(400,{error:"Check your details, including phone code and postal code."});
-  if (shipping===null) return reply(503,{error:"Ordering is not open yet."});
   const items = Array.isArray(b.items) ? b.items.slice(0,50) : [];
   if (!items.length || new Set(items.map((i:any)=>i?.id)).size !== items.length) return reply(400,{error:"Your cart is invalid."});
   const lines:string[] = []; let subtotal = 0;
@@ -27,10 +26,11 @@ export default async (req:Request) => {
     subtotal += p.price*i.qty;
     lines.push(`${p.name} (${p.id}) x ${i.qty} @ ${money(p.price)} = ${money(p.price*i.qty)}`);
   }
+  const ship = shipping(subtotal);
   const store = getStore({name:"orders",consistency:"strong"});
   const fresh = { ref:`SH-${crypto.randomUUID().slice(0,8).toUpperCase()}`, date:new Date().toISOString(), sent:false, ownerSent:false,
-    summary:[...lines, `Subtotal: ${money(subtotal)}`, `Shipping: ${money(shipping)}`,
-      `Total: ${money(subtotal+shipping)}`].join("\n"),
+    summary:[...lines, `Subtotal: ${money(subtotal)}`, `Shipping: ${money(ship)}`,
+      `Total: ${money(subtotal+ship)}`].join("\n"),
     name:s("name"), email:s("email"), phone:s("phone"),
     address:[s("name"),s("street"),s("flat"),`${s("postal")} ${s("city")}`,s("region"),"Germany"].filter(Boolean).join("\n"),
     notes:s("notes") };
