@@ -7,7 +7,7 @@ export type Product = { id:string; name:string; category:typeof categories[numbe
   images:string[]; description:string; material:string; stock:number; active:boolean; isNew?:boolean; bestSeller?:boolean };
 
 // Delivery charge to Germany in euros (0 = free). Ordering stays OFF while this is null.
-export const shipping: number|null = 0;
+export const shipping = (subtotal:number) => subtotal > 39 ? 0 : 5;
 // Check with your tax adviser. Small businesses (Kleinunternehmer) must not say "incl. VAT".
 export const priceNote = "incl. VAT, plus shipping";
 export const contact = { whatsapp:"YOUR_NUMBER_WITH_COUNTRY_CODE", instagram:"https://instagram.com/YOUR_HANDLE", email:"YOUR_EMAIL" };
