@@ -64,14 +64,14 @@ function App() {
       <h2 className="text-3xl my-4">Related pieces</h2><Grid list={live.filter(x=>x.id!==p.id).sort((a,b)=>+(b.category===p.category)-+(a.category===p.category)).slice(0,4)}/></>;
   };
 
-  const Totals = () => { const s=shipping; return <div className="my-4"><p>Subtotal: {money(subtotal)}</p><p>Shipping: {s===null?"not set yet":money(s)}</p><p className="text-xl">Total: {money(subtotal+(s??0))}{s===null&&" plus shipping"}</p></div> };
+  const Totals = () => { const s=shipping(subtotal); return <div className="my-4"><p>Subtotal: {money(subtotal)}</p><p>Shipping: {s===0?"Free":money(s)}</p><p className="text-xl">Total: {money(subtotal+s)}</p></div> };
   const CartPage = () => <><h1 className="text-4xl mb-4">Your cart</h1>{!items.length?<p>Your cart is empty. <Link className="underline" to="/shop">Browse jewellery</Link></p>:<>
     {items.map(({p,qty})=><div key={p.id} className="flex flex-wrap gap-4 border-b py-3 items-center"><span className="flex-1">{p.name}, {money(p.price)}</span>
       <button aria-label="Decrease" onClick={()=>setQty(p,qty-1)}>−</button>{qty}<button aria-label="Increase" onClick={()=>setQty(p,qty+1)}>+</button><button className="underline" onClick={()=>setQty(p,0)}>Remove</button></div>)}
     <Totals/><Link className="mr-4 underline" to="/shop">Continue shopping</Link><Link className="btn" to="/checkout">Checkout</Link></>}</>;
 
   return <BrowserRouter>
-    <p className="bg-ink text-white text-center text-sm p-2">Delivering within Germany</p>
+    <p className="bg-ink text-white text-center text-sm p-2">Delivering within Germany. €5 delivery, free on orders over €39</p>
     <header className="flex flex-wrap gap-4 items-center justify-between p-4"><Link to="/" className="font-serif text-3xl tracking-widest">SHEHARA</Link>
       <nav className="flex flex-wrap gap-4 items-center"><Link to="/shop">Shop</Link><Link to="/wishlist">Wishlist ({wish.length})</Link><Link to="/cart">Cart ({items.reduce((t,i)=>t+i.qty,0)})</Link></nav></header>
     <main className="max-w-6xl mx-auto p-4">
@@ -121,6 +121,6 @@ function Checkout({items,totals,clear}:{items:{p:Product;qty:number}[];totals:JS
     <input name="website" tabIndex={-1} autoComplete="off" className="!hidden"/>
     {items.map(i=><p key={i.p.id}>{i.p.name} × {i.qty}: {money(i.p.price*i.qty)}</p>)}{totals}
     <p className="text-sm">We use these details to process your order. No payment is taken now.</p>
-    {error && <p role="alert" className="text-red-700">{error}</p>}<button className="btn" disabled={busy||shipping===null}>{busy?"Sending…":"Order with obligation to pay"}</button></form>;
+    {error && <p role="alert" className="text-red-700">{error}</p>}<button className="btn" disabled={busy}>{busy?"Sending…":"Order with obligation to pay"}</button></form>;
 }
 createRoot(document.getElementById("root")!).render(<App/>);
