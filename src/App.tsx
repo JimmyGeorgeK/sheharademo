@@ -72,7 +72,7 @@ function App() {
 
   return <BrowserRouter>
     <p className="bg-ink text-white text-center text-sm p-2">Delivering within Germany. €5 delivery, free on orders over €39</p>
-    <header className="flex flex-wrap gap-4 items-center justify-between p-4"><Link to="/" className="font-serif text-3xl tracking-widest">SHEHARA</Link>
+    <header className="flex flex-wrap gap-4 items-center justify-between p-4"><Link to="/"><img src="/logo.png" alt="Shehara anti-tarnish jewelry" className="h-20 w-auto"/></Link>
       <nav className="flex flex-wrap gap-4 items-center"><Link to="/shop">Shop</Link><Link to="/wishlist">Wishlist ({wish.length})</Link><Link to="/cart">Cart ({items.reduce((t,i)=>t+i.qty,0)})</Link></nav></header>
     <main className="max-w-6xl mx-auto p-4">
       <Routes>
