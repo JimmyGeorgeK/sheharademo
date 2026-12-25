@@ -13,7 +13,7 @@ export const priceNote = "incl. VAT, plus shipping";
 export const contact = { whatsapp:"YOUR_NUMBER_WITH_COUNTRY_CODE", instagram:"https://instagram.com/YOUR_HANDLE", email:"YOUR_EMAIL" };
 
 const sample = (id:string, category:Product["category"], name:string, stock:number, extra:Partial<Product> = {}):Product => ({
-  id, category, name, stock, price:9, images:["/sample.svg","/sample.svg"]
+  id, category, name, stock, price:9, images:["/sample.svg","/sample.svg"],
   description:"SAMPLE PRODUCT. Replace with your own description.", material:"Add verified material details.", active:true, ...extra });
 
 // SAMPLE PRODUCTS: replace these with real ones.
