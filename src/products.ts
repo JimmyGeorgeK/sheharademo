@@ -22,7 +22,7 @@ export const products: Product[] = [
   sample("br-1","Bracelets","Red Rose Bracelet",12,{
   isNew:true,
   price:7.90,
-  images:["/RedRoseBracelet.jpeg","/RedRoseBracelet.jpeg"],
+  images:RedRoseBracelet.jpeg,
   description:"Write your description here.",
   material:"Write the real material here."}),
   sample("er-1","Earrings","Sample Drop Earrings",8,{isNew:true,bestSeller:true}),
