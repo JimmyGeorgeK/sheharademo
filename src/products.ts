@@ -19,7 +19,12 @@ const sample = (id:string, category:Product["category"], name:string, stock:numb
 // SAMPLE PRODUCTS: replace these with real ones.
 export const products: Product[] = [
   sample("np-1","Nosepins","Sample Petal Nosepin",12,{isNew:true}),
-  sample("br-1","Bracelets","Sample Fine Chain Bracelet",2,{bestSeller:true}),
+  sample("br-1","Bracelets","Red Rose Bracelet",12,{
+  isNew:true,
+  price:7.90,
+  images:["/RedRoseBracelet.jpg","/RedRoseBracelet.jpg"],
+  description:"Write your description here.",
+  material:"Write the real material here."}),
   sample("er-1","Earrings","Sample Drop Earrings",8,{isNew:true,bestSeller:true}),
   sample("bg-1","Bangles","Sample Slim Bangle",0),
   sample("nk-1","Necklaces","Sample Pendant Necklace",5,{bestSeller:true}),
